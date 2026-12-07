@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Carter Family</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --coral: #ff6b6b;
+  --orange: #ffa94d;
+  --yellow: #ffd43b;
+  --teal: #20c997;
+  --blue: #4dabf7;
+  --purple: #9775fa;
+  --ink: #2b2d42;
+  --muted: #5c5f77;
+  --bg: #fff9f2;
+  --card: #ffffff;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+h1, h2, h3 { font-family: "Fredoka", "Nunito", system-ui, sans-serif; line-height: 1.2; }
+
+/* ---------- Header ---------- */
+header {
+  background: linear-gradient(135deg, var(--coral), var(--orange) 45%, var(--yellow));
+  color: #fff;
+  text-align: center;
+  padding: 3.5rem 1.25rem 4.5rem;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+header .emoji-row { font-size: 2.2rem; letter-spacing: 0.4rem; }
+header h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); margin: 0.4rem 0; text-shadow: 0 3px 0 rgba(0,0,0,0.12); }
+header p { font-size: 1.15rem; opacity: 0.95; }
+header .home { display: inline-block; margin-top: 0.8rem; background: rgba(255,255,255,0.25);
+  padding: 0.3rem 0.9rem; border-radius: 999px; font-size: 0.95rem; }
+
+/* ---------- Navigation ---------- */
+nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,249,242,0.92);
+  backdrop-filter: blur(6px);
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem;
+  padding: 0.7rem 0.5rem;
+  border-bottom: 1px solid #f1e4d6;
+}
+nav a {
+  text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.95rem;
+  padding: 0.4rem 0.9rem; border-radius: 999px; background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+nav a:hover, nav a:focus { background: var(--ink); color: #fff; }
+
+/* ---------- Sections ---------- */
+main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+section { margin-top: 2.8rem; scroll-margin-top: 4.5rem; }
+section > h2 { font-size: 1.9rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem; }
+section > h2::after { content: ""; flex: 1; height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent, var(--coral)), transparent); }
+
+.grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  box-shadow: 0 6px 18px rgba(43,45,66,0.08);
+  border-top: 6px solid var(--accent, var(--coral));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(43,45,66,0.12); }
+
+.avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 2rem;
+  background: var(--accent-soft, #ffe3e3); margin-bottom: 0.8rem;
+}
+.card h3 { font-size: 1.35rem; }
+.label { color: var(--muted); font-size: 0.95rem; }
+.pill {
+  display: inline-block; font-size: 0.8rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.04em; padding: 0.2rem 0.7rem; border-radius: 999px;
+  background: var(--accent-soft, #ffe3e3); color: var(--ink); margin: 0.5rem 0;
+}
+.pill.away { background: var(--purple); color: #fff; }
+.card p { margin-top: 0.5rem; }
+
+.card ul { list-style: none; margin-top: 0.8rem; }
+.card li { padding: 0.35rem 0 0.35rem 1.6rem; position: relative; border-bottom: 1px dashed #eee; }
+.card li:last-child { border-bottom: none; }
+.card li::before { content: "★"; position: absolute; left: 0; color: var(--accent, var(--coral)); }
+
+/* Color themes for each section */
+.parents  { --accent: var(--coral);  --accent-soft: #ffe3e3; }
+.kids     { --accent: var(--blue);   --accent-soft: #d0ebff; }
+.pets     { --accent: var(--teal);   --accent-soft: #c3fae8; }
+.vacation { --accent: var(--purple); --accent-soft: #e5dbff; }
+
+/* ---------- Vacation ---------- */
+.trip-banner {
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+  color: #fff; border-radius: var(--radius); padding: 1.6rem; margin-bottom: 1.2rem;
+}
+.trip-banner h3 { font-size: 1.6rem; }
+.trip-banner .when { opacity: 0.9; font-weight: 700; }
+.trip-banner p { margin-top: 0.6rem; max-width: 60ch; }
+.highlight .icon { font-size: 2rem; }
+
+/* ---------- Photo gallery ---------- */
+.gallery-title { font-size: 1.4rem; margin: 2rem 0 1rem; }
+.gallery {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.photo {
+  background: var(--card); border-radius: var(--radius); overflow: hidden;
+  box-shadow: 0 6px 18px rgba(43,45,66,0.08);
+}
+.photo img {
+  display: block; width: 100%; aspect-ratio: 4 / 3;
+  object-fit: cover; transition: transform 0.3s ease;
+}
+.photo:hover img { transform: scale(1.04); }
+.photo figcaption {
+  padding: 0.7rem 1rem; font-weight: 700;
+  border-top: 4px solid var(--accent, var(--purple));
+}
+
+/* ---------- Footer ---------- */
+footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  header { padding: 2.5rem 1rem 3.5rem; }
+  nav a { font-size: 0.85rem; padding: 0.35rem 0.7rem; }
+  section > h2 { font-size: 1.55rem; }
+  .card { padding: 1.15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}
+
+/* ---------- Site menu (shared by all pages) ---------- */
+.site-menu {
+  background: #2b2d42; color: #fff;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.5rem 1rem;
+  padding: 0.6rem 1.25rem;
+  /* undo the section-menu styles some pages use for "nav" */
+  position: static; backdrop-filter: none; border-bottom: none;
+}
+.site-menu a { background: none; box-shadow: none; }
+.site-menu .site-name {
+  font-family: "Fredoka", "Nunito", system-ui, sans-serif;
+  font-weight: 700; font-size: 1.05rem; color: #fff; text-decoration: none;
+}
+.site-menu ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.site-menu a.page-link {
+  display: inline-block; color: #fff; text-decoration: none; font-weight: 700;
+  font-size: 0.95rem; padding: 0.4rem 0.9rem; border-radius: 999px;
+}
+.site-menu a.page-link:hover, .site-menu a.page-link:focus { background: rgba(255,255,255,0.15); }
+.site-menu a.page-link[aria-current="page"] { background: #fff; color: #2b2d42; }
+
+@media (max-width: 600px) {
+  .site-menu { justify-content: center; padding: 0.6rem 0.5rem; }
+  .site-menu .site-name { width: 100%; text-align: center; }
+  .site-menu a.page-link { font-size: 0.9rem; padding: 0.35rem 0.75rem; }
+}
+</style>
+</head>
+<body>
+  <nav class="site-menu" aria-label="Site menu">
+    <a class="site-name" href="index.html">Angela&#x27;s CSC 221 Project</a>
+    <ul><li><a class="page-link" href="index.html">🏠 Home</a></li><li><a class="page-link" href="family.html" aria-current="page">👪 Family</a></li><li><a class="page-link" href="personal.html">🙋‍♀️ About Me</a></li></ul>
+  </nav>
+  <header>
+    <div class="emoji-row">🏡 🐕 🐈 🐠</div>
+    <h1>The Carter Family</h1>
+    <p>Five people, three pets, and one very full calendar.</p>
+    <span class="home">📍 Charlotte, North Carolina · 5 of us</span>
+  </header>
+
+  <nav>
+    <a href="#parents">Parents</a>
+    <a href="#kids">Kids</a>
+    <a href="#pets">Pets</a>
+    <a href="#vacation">Vacation</a>
+  </nav>
+
+  <main>
+    <section id="parents" class="parents">
+      <h2>👪 Meet the Parents</h2>
+      <div class="grid">
+      <article class="card">
+        <div class="avatar">👨</div>
+        <h3>James Carter</h3>
+        <span class="pill">Dad</span>
+        <p><strong>Civil Engineer</strong></p>
+        <p class="label">Designs roads and bridges for the city. Weekend grill master and the family&#x27;s official fixer of squeaky doors.</p>
+      </article>
+      <article class="card">
+        <div class="avatar">👩</div>
+        <h3>Lisa Carter</h3>
+        <span class="pill">Mom</span>
+        <p><strong>Dental Hygienist (part time)</strong></p>
+        <p class="label">Works three days a week at a family dental office. Runs the family calendar and coaches the church choir on Wednesdays.</p>
+      </article>
+      </div>
+    </section>
+
+    <section id="kids" class="kids">
+      <h2>⭐ The Kids</h2>
+      <div class="grid">
+      <article class="card">
+        <div class="avatar">🎓</div>
+        <h3>Maya, 19</h3>
+        <span class="pill away">Away at college</span>
+        <p class="label">Sophomore at Blue Ridge State University, studying nursing</p>
+        <ul><li>Member of the Student Nurses Association</li><li>Plays intramural volleyball</li><li>Dean&#x27;s List, fall and spring semesters</li><li>Part-time job at the campus coffee shop</li></ul>
+      </article>
+      <article class="card">
+        <div class="avatar">🏀</div>
+        <h3>Jordan, 16</h3>
+        <span class="pill">High school junior</span>
+        <p class="label">Eastfield High School</p>
+        <ul><li>Varsity basketball (shooting guard)</li><li>Robotics Club, programming team</li><li>Science Fair 1st place, regional level</li><li>Part-time job bagging groceries on weekends</li></ul>
+      </article>
+      <article class="card">
+        <div class="avatar">🎨</div>
+        <h3>Lily, 11</h3>
+        <span class="pill">5th grader</span>
+        <p class="label">Maple Grove Elementary</p>
+        <ul><li>Art Club and school yearbook helper</li><li>Plays recreation league soccer</li><li>Won the school Reading Challenge (42 books!)</li><li>Takes piano lessons on Tuesdays</li></ul>
+      </article>
+      </div>
+    </section>
+
+    <section id="pets" class="pets">
+      <h2>🐾 Our Pets</h2>
+      <div class="grid">
+      <article class="card">
+        <div class="avatar">🐕</div>
+        <h3>Biscuit</h3>
+        <span class="pill">Golden Retriever</span>
+        <p class="label">Loves tennis balls, car rides, and stealing socks.</p>
+      </article>
+      <article class="card">
+        <div class="avatar">🐈</div>
+        <h3>Pepper</h3>
+        <span class="pill">Gray Tabby Cat</span>
+        <p class="label">Naps in sunny windows and ignores everyone until dinner time.</p>
+      </article>
+      <article class="card">
+        <div class="avatar">🐠</div>
+        <h3>Bubbles</h3>
+        <span class="pill">Goldfish</span>
+        <p class="label">Lily&#x27;s fish. Has outlived two fish tanks.</p>
+      </article>
+      </div>
+    </section>
+
+    <section id="vacation" class="vacation">
+      <h2>🧳 Our Last Vacation</h2>
+      <div class="trip-banner">
+        <h3>Outer Banks, North Carolina</h3>
+        <div class="when">Summer 2026</div>
+        <p>We rented a beach house for a week. Maya came home from college so all five of us could go, and Biscuit came too!</p>
+      </div>
+      <div class="grid">
+      <article class="card highlight">
+        <div class="icon">🏖️</div>
+        <h3>Beach days</h3>
+        <p class="label">Boogie boarding, sandcastles, and a lot of sunscreen.</p>
+      </article>
+      <article class="card highlight">
+        <div class="icon">🗼</div>
+        <h3>Lighthouse climb</h3>
+        <p class="label">We climbed all the steps of the Cape Hatteras Lighthouse.</p>
+      </article>
+      <article class="card highlight">
+        <div class="icon">🪁</div>
+        <h3>Kite flying</h3>
+        <p class="label">Flew kites on the big sand dunes at Jockey&#x27;s Ridge.</p>
+      </article>
+      <article class="card highlight">
+        <div class="icon">🐎</div>
+        <h3>Wild horses tour</h3>
+        <p class="label">Took a 4x4 tour in Corolla and saw wild horses on the beach.</p>
+      </article>
+      <article class="card highlight">
+        <div class="icon">✈️</div>
+        <h3>Wright Brothers Memorial</h3>
+        <p class="label">Jordan&#x27;s favorite stop. He read every sign.</p>
+      </article>
+      <article class="card highlight">
+        <div class="icon">🦐</div>
+        <h3>Seafood dinner</h3>
+        <p class="label">Fresh shrimp and hushpuppies on our last night.</p>
+      </article>
+      </div>
+
+      <h3 class="gallery-title">📸 Vacation Photos</h3>
+      <div class="gallery">
+      <figure class="photo">
+        <img src="images/beach.jpg" alt="Wide sandy beach with dunes, umbrellas and blue ocean" loading="lazy">
+        <figcaption>Our beach</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="images/biscuit_on_the_beach.jpg" alt="Golden retriever smiling on the beach at sunset" loading="lazy">
+        <figcaption>Biscuit&#x27;s best day ever</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="images/hightway.jpg" alt="Aerial view of a narrow strip of island with a road between the sound and the ocean" loading="lazy">
+        <figcaption>The drive down Highway 12</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="images/ferry.jpg" alt="White car ferry with people on deck crossing the water" loading="lazy">
+        <figcaption>Riding the Hatteras ferry</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="images/wright_bros.jpg" alt="Bronze sculpture of the first airplane with the white monument on a hill behind it" loading="lazy">
+        <figcaption>Wright Brothers Memorial</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="images/lighthouse.jpg" alt="Black and white striped lighthouse with the ocean behind it" loading="lazy">
+        <figcaption>Top of the lighthouse</figcaption>
+      </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made with Python and a lot of love by the Carter family 💛
+  </footer>
+</body>
+</html>
